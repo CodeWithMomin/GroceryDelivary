@@ -8,6 +8,9 @@ import orderRouter from "./routes/orderRoutes.js";
 
 import { serve } from "inngest/express";
 import { inngest, functions } from './inngest/index.js'
+import addressRouter from "./routes/addressRoutes.js";
+import adminRouter from "./routes/adminRoutes.js";
+import deliveryPartnerRouter from "./routes/deliveryPartnerRoutes.js";
 
 const app = express();
 
@@ -27,7 +30,9 @@ app.use('/api/upload',uploadRouter)
 app.use('/api/order',orderRouter)
 //  Set up the "/api/inngest" (recommended) routes with the serve handler
 app.use("/api/inngest", serve({ client: inngest, functions }));
-
+app.use("/api/address",addressRouter)
+app.use("/api/admin",adminRouter)
+app.use("/api/delivery",deliveryPartnerRouter)
 // error handling
 app.use((error:any,req:Request,res:Response,next:NextFunction)=>{
     console.log(error)
