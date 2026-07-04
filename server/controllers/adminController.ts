@@ -71,7 +71,7 @@ export const updateDeliveryPartner=async (req:Request,res:Response)=>{
     if(name) data.name=name
     if(phone) data.phone=phone
     if(vechileType) data.vechileType=vechileType
-    if(isActive) data.isActive=isActive
+    data.isActive=isActive
 //     if (isActive !== undefined) {
 //     data.isActive = isActive;
 // }
