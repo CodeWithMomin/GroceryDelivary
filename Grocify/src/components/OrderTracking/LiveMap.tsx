@@ -7,7 +7,7 @@ import "leaflet/dist/leaflet.css";
 
 export default function LiveMap({ order, liveLocation }: { order: any, liveLocation: any }) {
 
-    // Custom delivery truck icon
+    // Custom delivery truck Icon
     const truckIcon = new L.Icon({
         iconUrl: iconsForLeafpad.truck,
         iconSize: [36, 36],
