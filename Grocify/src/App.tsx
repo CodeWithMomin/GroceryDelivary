@@ -4,7 +4,7 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import AppLayout from './pages/AppLayout'
 import Products from './pages/Products'
-import Product from './pages/Product'
+
 import SearchResults from './pages/SearchResults'
 import FlashDeals from './pages/FlashDeals'
 import Checkout from './pages/Checkout'
@@ -21,6 +21,7 @@ import AdminDeliveryPartners from './pages/admin/AdminDeliveryPartners'
 import DeliveryLogin from './pages/delivery/DeliveryLogin'
 import DeliveryLayout from './pages/delivery/DeliveryLayout'
 import DeliveryDashboard from './pages/delivery/DeliveryDashboard'
+import ProductPage from './pages/Product'
 const App = () => {
   return (
     <>
@@ -46,7 +47,7 @@ const App = () => {
         <Route path="/" element={<AppLayout/>} >
           <Route index element={<Home/>} />
           <Route  path='products' element={<Products/>}/>
-          <Route  path='products/:id' element={<Product/>}/>
+          <Route  path='products/:id' element={<ProductPage/>}/>
           <Route path="search" element={<SearchResults/>}/>
           <Route path='deals' element={<FlashDeals/>} />
 

@@ -1,6 +1,6 @@
-import React from 'react'
 
-const Filterpannel = ({categories,category,organic,minPrice,maxPrice,
+
+const Filterpannel = ({categories,category,minPrice,maxPrice,
     updateFilter,hasFilter,clearFilter
 }:any) => {
     const categoriesWithAll=[{slug:"",name:"All categories"},...categories]

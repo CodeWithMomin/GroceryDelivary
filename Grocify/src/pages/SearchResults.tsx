@@ -1,10 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import  { useEffect, useState } from 'react'
 import type { Product } from '../types'
 import {  Link, useSearchParams } from 'react-router-dom'
-import { dummyProducts } from '../assets/assets'
+
 import { Home, Search } from 'lucide-react'
 import Loading from '../components/Loading'
 import ProductCard from '../components/ProductCard'
+import api from '../config/api'
+import toast from 'react-hot-toast'
 
 const SearchResults = () => {
   const [products,setProducts]=useState<Product[]>([])
@@ -13,9 +15,10 @@ const SearchResults = () => {
   const query=searchParams.get('q') || ""
 
   useEffect(()=>{
-      setProducts(dummyProducts.filter(
-        (p:any)=>p.name.toLowerCase().includes(query.toLowerCase())))
-      setLoading(false)
+      if(!query) return;
+      setLoading(true)
+     api.get(`/products?search=${encodeURIComponent(query)}`).then((res)=> setProducts(res.data.products))
+     .catch((error:any)=>toast.error(error?.response?.data?.message || error?.message)).finally(()=>setLoading(false))
   },[query])
   return (
     <div className='min-h-screen bg-app-cream'>
@@ -56,7 +59,7 @@ const SearchResults = () => {
             </div>:
             <div className='grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4'>
               {products.map((product)=>(
-                <ProductCard key={product._id} product={product}/>
+                <ProductCard key={product.id} product={product}/>
               ))}
             </div>
       }
