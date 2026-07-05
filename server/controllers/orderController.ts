@@ -17,7 +17,7 @@ export const createOrder=async (req:Request,res:Response)=>{
 
     //lookup for actual prices form database
 
-    const productIds=items.map((i:any)=>i.id)
+    const productIds=items.map((i:any)=>i.product)
     const products=await prisma.product.findMany({where:{id:{in:productIds}}})
 
     const productMap:Record<string ,(typeof products)[0]>={}

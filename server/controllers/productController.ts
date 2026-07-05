@@ -88,7 +88,14 @@ export const updateProduct=async(req:Request,res:Response)=>{
 
 //DELETE /api/product/
 
+// export const deleteProduct=async(req:Request,res:Response)=>{
+//     await prisma.product.delete({where:{id:req.params.id as string}})
+//     return res.json({message:"Product deleted Successfully."})
+// }
 export const deleteProduct=async(req:Request,res:Response)=>{
-    await prisma.product.delete({where:{id:req.params.id as string}})
-    return res.json({message:"Product deleted Successfully."})
+    await prisma.product.update({
+        where:{id:req.params.id as string},
+        data:{stock:Number(0)}
+    })
+    return res.json({message:"Product updated Successfully."})
 }
