@@ -1,27 +1,31 @@
+import { lazy, Suspense } from 'react'
 import { Toaster } from 'react-hot-toast'
 import {Route, Routes} from 'react-router-dom'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import AppLayout from './pages/AppLayout'
-import Products from './pages/Products'
-
-import SearchResults from './pages/SearchResults'
-import FlashDeals from './pages/FlashDeals'
-import Checkout from './pages/Checkout'
-import MyOrders from './pages/MyOrders'
-import OrderTracking from './pages/OrderTracking'
-import Addresses from './pages/Addresses'
 import ProtectedRoute from './components/ProtectedRoute'
-import AdminLayout from './pages/admin/AdminLayout'
-import AdminDashboard from './pages/admin/AdminDashboard'
-import AdminProducts from './pages/admin/AdminProducts'
-import AdminProductForm from './pages/admin/AdminProductForm'
-import AdminOrders from './pages/admin/AdminOrders'
-import AdminDeliveryPartners from './pages/admin/AdminDeliveryPartners'
-import DeliveryLogin from './pages/delivery/DeliveryLogin'
-import DeliveryLayout from './pages/delivery/DeliveryLayout'
-import DeliveryDashboard from './pages/delivery/DeliveryDashboard'
-import ProductPage from './pages/Product'
+import Loading from './components/Loading'
+
+const Products = lazy(() => import('./pages/Products'))
+const SearchResults = lazy(() => import('./pages/SearchResults'))
+const FlashDeals = lazy(() => import('./pages/FlashDeals'))
+const Checkout = lazy(() => import('./pages/Checkout'))
+const MyOrders = lazy(() => import('./pages/MyOrders'))
+const OrderTracking = lazy(() => import('./pages/OrderTracking'))
+const Addresses = lazy(() => import('./pages/Addresses'))
+const ProductPage = lazy(() => import('./pages/Product'))
+
+const AdminLayout = lazy(() => import('./pages/admin/AdminLayout'))
+const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'))
+const AdminProducts = lazy(() => import('./pages/admin/AdminProducts'))
+const AdminProductForm = lazy(() => import('./pages/admin/AdminProductForm'))
+const AdminOrders = lazy(() => import('./pages/admin/AdminOrders'))
+const AdminDeliveryPartners = lazy(() => import('./pages/admin/AdminDeliveryPartners'))
+
+const DeliveryLogin = lazy(() => import('./pages/delivery/DeliveryLogin'))
+const DeliveryLayout = lazy(() => import('./pages/delivery/DeliveryLayout'))
+const DeliveryDashboard = lazy(() => import('./pages/delivery/DeliveryDashboard'))
 const App = () => {
   return (
     <>
@@ -39,6 +43,7 @@ const App = () => {
         }}
       />
 
+      <Suspense fallback={<Loading />}>
       <Routes>
         {/* Auth pages No NavBar /Footer */}
         <Route path="/login" element={<Login/>} />
@@ -78,6 +83,7 @@ const App = () => {
 
          
       </Routes>
+      </Suspense>
          </>
   )
 }
