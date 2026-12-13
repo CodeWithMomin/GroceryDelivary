@@ -18,6 +18,7 @@ export const getFlashDeals=async (req:Request,res:Response)=>{
          return {...p,discount
          }
     })
+    res.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
     res.json({products:productsWithDiscount})
 }
 

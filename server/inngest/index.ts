@@ -159,7 +159,7 @@ const sendMonthlyOffers=inngest.createFunction(
 
 
 
-//auto asign rider after 5 min
+//auto asign rider after 2 min
 const autoAssignRider=inngest.createFunction({
   id:'auto-assign-rider',
   name:"Auto Assign Delivery Rider ",
@@ -167,9 +167,9 @@ const autoAssignRider=inngest.createFunction({
 },async ({step,event})=>{
 
   const {orderId}=event.data
-  //wait 5 min before attempting assingment
+  //wait 2 min before attempting assignment
 
-  await step.sleep("wait-5-min",'5m')
+  await step.sleep("wait-2-min",'2m')
   const result=await step.run("assign-rider",async ()=>{
     const order=await prisma.order.findUnique({where:{id:orderId}})
 
