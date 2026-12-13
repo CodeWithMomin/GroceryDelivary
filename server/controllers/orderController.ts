@@ -35,7 +35,7 @@ export const createOrder=async (req:Request,res:Response)=>{
         const dbProduct=productMap[item.product];
         if(!dbProduct ) throw new Error (`Product ${item.product } not found.`)
             return {
-                product:dbProduct.name,
+                product:dbProduct.id,
                 name:dbProduct.name,
                 image:dbProduct.image,
                 price:dbProduct.price,
@@ -69,24 +69,31 @@ export const createOrder=async (req:Request,res:Response)=>{
     if(paymentMethod === "card"){
         //stripe payment link
     }
-    res.json({order})
-
-    // decrease stock
+    // decrease stock before responding
     for (const item of orderItems){
         await prisma.product.update({
             where:{id:item.product},
             data:{stock:{decrement:item.quantity}}
         })
     }
-    //send stock update events for each product in order
-    for (const item of orderItems){
-        await inngest.send({name:'inventory/stock.update',
-            data:{productId:item.product}
-        })
+
+    // send Inngest events before responding so serverless functions don't terminate early
+    try {
+        await inngest.send([
+            ...orderItems.map((item: any) => ({
+                name: 'inventory/stock.updated',
+                data: { productId: item.product }
+            })),
+            {
+                name: 'order/placed',
+                data: { orderId: order.id }
+            }
+        ])
+    } catch (inngestError) {
+        console.log("Inngest event error:", inngestError)
     }
-    await inngest.send({name:"order/placed",
-        data:{orderId:order.id}
-    })
+
+    res.json({order})
 
 }
 
