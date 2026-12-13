@@ -42,9 +42,10 @@ export const getMyDeliveries=async (req:Request,res:Response)=>{
     const {status}=req.query
     const where:any={deliveryPartnerId:req.partner!.id}
 
-    if(status === "Active"){
+    const normalizedStatus = typeof status === "string" ? status.toLowerCase() : "";
+    if(normalizedStatus === "active"){
         where.status ={in:["Assigned","Packed","Out for Delivery"]}
-    }else if(status === "Completed"){
+    }else if(normalizedStatus === "completed"){
          where.status ={in:["Delivered","Cancelled"]}
     }
 

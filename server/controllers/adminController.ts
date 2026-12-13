@@ -46,7 +46,7 @@ export const getDeliveryPartners=async (req:Request,res:Response)=>{
 //Create delivery partner
 
 export const createDeliveryPartner=async (req:Request,res:Response)=>{
-        const {name,email,password,phone,vechileType}=req.body
+        const {name,email,password,phone,vehicleType}=req.body
         if(!name || !phone || !email || !password){
             return res.status(400).json({message:"Please provide all required fields"})
         }
@@ -58,7 +58,7 @@ export const createDeliveryPartner=async (req:Request,res:Response)=>{
                 email:email.toLowerCase(),
                 password:hashedPassword,
                 phone,
-                vechileType}
+                vehicleType}
         })
         res.json({partner})
 }
@@ -66,15 +66,14 @@ export const createDeliveryPartner=async (req:Request,res:Response)=>{
 // update delivery partner profile
 
 export const updateDeliveryPartner=async (req:Request,res:Response)=>{
-    const {name,phone,vechileType,isActive}=req.body
+    const {name,phone,vehicleType,isActive}=req.body
     const data:any={}
     if(name) data.name=name
     if(phone) data.phone=phone
-    if(vechileType) data.vechileType=vechileType
-    data.isActive=isActive
-//     if (isActive !== undefined) {
-//     data.isActive = isActive;
-// }
+    if(vehicleType) data.vehicleType=vehicleType
+    if (isActive !== undefined) {
+        data.isActive = isActive;
+    }
 
     try {
         const partner=await prisma.deliveryPartner.update({
@@ -119,9 +118,9 @@ export const assignDeliveryPartner=async (req:Request,res:Response)=>{
             })
             
         }
-        await prisma.order.update({
+        const updatedOrder = await prisma.order.update({
             where:{id:order!.id },
-            data:{deliveryPartnerId:partner!.id,deliveryOtp:otp,statusHistory:history}
+            data:{deliveryPartnerId:partner!.id,deliveryOtp:otp,status,statusHistory:history}
         })
-        res.json({order})
+        res.json({order: updatedOrder})
     }

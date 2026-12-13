@@ -71,8 +71,8 @@ const App = () => {
               <Route path='delivery-partners' element={<AdminDeliveryPartners/>}/>
           </Route>
           {/* Delivery Patner Pages */}
-          <Route path='delivery/login' element={<DeliveryLogin/>}/>
-          <Route path='delivery' element={<DeliveryLayout/>}>
+          <Route path='/delivery/login' element={<DeliveryLogin/>}/>
+          <Route path='/delivery' element={<DeliveryLayout/>}>
           <Route index element={<DeliveryDashboard/>}/>
           </Route>
 

@@ -2,9 +2,10 @@ import { Navigate, NavLink, Outlet } from "react-router-dom";
 import { PlusIcon, PackageSearchIcon, ShoppingBagIcon, LogOutIcon, BarChart3Icon, ShieldIcon, Truck } from "lucide-react";
 import Navbar from "../../components/Navbar";
 import { useAuth } from "../../context/AuthContext";
+import Loading from "../../components/Loading";
 
 export default function AdminLayout() {
-        const {user}=useAuth()
+        const {user, loading}=useAuth()
     const AdminLinkData = [
         { to: "/admin", label: "Dashboard", icon: BarChart3Icon },
         { to: "/admin/products/new", label: "Add Product", icon: PlusIcon },
@@ -13,6 +14,9 @@ export default function AdminLayout() {
         { to: "/admin/delivery-partners", label: "Delivery Partners", icon: Truck },
         { to: "/", label: "Exit", icon: LogOutIcon },
     ]
+    if(loading){
+        return <Loading />
+    }
     if(!user?.isAdmin){
         return <Navigate to="/" replace/>
     }
