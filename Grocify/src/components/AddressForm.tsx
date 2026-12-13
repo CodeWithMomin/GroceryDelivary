@@ -17,7 +17,7 @@ const AddressForm = ({resetForm,handleSubmit,form,setForm,editingId}:any) => {
                 <h2 className='text-lg font-semibold text-app-green'>
                     {editingId? "Edit Address":"Add New Address"}
                 </h2>
-                <button onClick={resetForm} className='p-2 hover:bg-app-cream rounded-lg'>
+                <button type='button' onClick={resetForm} className='p-2 hover:bg-app-cream rounded-lg'>
                     <XIcon className='size-5'/>
                 </button>
             </div>

@@ -80,6 +80,7 @@ export const updateAddresses=async (req:Request,res:Response)=>{
         if(label) data.label=label
         if(address) data.address=address
         if(city) data.city=city
+        if(state) data.state=state
         if(zip) data.zip=zip
         if(isDefault !== undefined) data.isDefault= isDefault
         if(lat !== null) data.lat=Number(lat)

@@ -28,37 +28,27 @@ const resetForm=()=>{
   setEditingId(null)
 }
 
-const getLocation=(retries=3): Promise<{lat:number; lng:number}>=>{
-  return new Promise((resolve,reject)=>{
+const getLocation=(): Promise<{lat:number; lng:number}>=>{
+  return new Promise((resolve)=>{
     if(!navigator.geolocation){
-      reject(new Error("Geolocation not supported"))
+      resolve({lat:0,lng:0})
       return;
     }
-    const attempt=()=>{
-      navigator.geolocation.getCurrentPosition(
-        (position)=>{
-          resolve({
-            lat:position.coords.latitude,
-            lng:position.coords.longitude
-          })
-
+    navigator.geolocation.getCurrentPosition(
+      (position)=>{
+        resolve({
+          lat:position.coords.latitude,
+          lng:position.coords.longitude
+        })
       },
-      (error:any)=>{
-        if(retries>0){
-          retries--;
-          setTimeout(attempt,1000)
-        } 
-        else{
-          reject(new Error(error.message || "Failed to get location after retries"))
-        }
+      ()=>{
+        resolve({lat:0,lng:0})
       },{
         enableHighAccuracy:false,
-        timeout:15000,
+        timeout:5000,
         maximumAge:60000
       }
     )
-    };
-    attempt()
   })
 }
 const handleSubmit=async(e:React.SubmitEvent)=>{
@@ -70,13 +60,13 @@ const handleSubmit=async(e:React.SubmitEvent)=>{
       if(editingId){
         const {data}=await api.put(`/address/${editingId}`,payload)
         setAddresses(data.addresses)
-        updateUser({addresses:data.address})
+        updateUser({addresses:data.addresses})
         toast.success("Address Updated")
       } else{
         const {data}=await api.post(`/address`,payload)
         setAddresses(data.addresses)
         updateUser({addresses:data.addresses})
-        toast.success("Addresses added!")
+        toast.success("Address added!")
       }
       resetForm()
     } catch (error:any) {
